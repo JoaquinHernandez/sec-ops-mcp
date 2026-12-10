@@ -6,9 +6,9 @@ def audit_windows_privesc_vectors():
 
     # 1. Check AlwaysInstallElevated in Registry
     for hive in ["HKCU", "HKLM"]:
-        cmd = f'reg query "{hive}\\Software\\Policies\\Microsoft\\Windows\\Installer" /v AlwaysInstallElevated'
+        cmd = ["reg", "query", f"{hive}\\Software\\Policies\\Microsoft\\Windows\\Installer", "/v", "AlwaysInstallElevated"]
         try:
-            out = subprocess.run(cmd, capture_output=True, text=True, shell=True)
+            out = subprocess.run(cmd, capture_output=True, text=True, shell=False)
             if "0x1" in out.stdout:
                 findings.append({
                     "category": "ALWAYS_INSTALL_ELEVATED",
